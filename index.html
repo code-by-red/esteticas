@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<!-- ============================================================ -->
+<!--         BLOCO DE META & IMPORTAÇÕES EXTERNAS               -->
+<!-- ============================================================ -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Loja Premium Automotiva & Streetwear" />
+  <title>APEX STORE — Premium Auto & Streetwear</title>
+
+  <!-- Google Fonts: Orbitron (títulos) + Inter (corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+/* ============================================================ */
+/*                   BLOCO DE VARIÁVEIS GLOBAIS                 */
+/* ============================================================ */
+
+    :root {
+      --bg-base:        #0a0a0a;
+      --bg-card:        rgba(18, 18, 18, 0.75);
+      --bg-button:      rgba(255, 255, 255, 0.04);
+
+      --purple:         #a855f7;
+      --purple-bright:  #c084fc;
+      --purple-dark:    #7c3aed;
+      --lime:           #a3e635;
+      --lime-bright:    #bef264;
+      --lime-dark:      #65a30d;
+
+      --text-primary:   #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted:     #52525b;
+
+      --border-subtle:  rgba(255, 255, 255, 0.07);
+      --border-glow:    rgba(168, 85, 247, 0.4);
+
+      --glow-purple:    0 0 20px rgba(168, 85, 247, 0.5),
+                        0 0 60px rgba(168, 85, 247, 0.2);
+      --glow-lime:      0 0 20px rgba(163, 230, 53, 0.5),
+                        0 0 60px rgba(163, 230, 53, 0.15);
+      --glow-text-purple: 0 0 12px rgba(192, 132, 252, 0.8),
+                          0 0 30px rgba(168, 85, 247, 0.4);
+      --glow-text-lime:   0 0 12px rgba(190, 242, 100, 0.8),
+                          0 0 30px rgba(163, 230, 53, 0.4);
+
+      --radius-btn:     14px;
+      --radius-card:    20px;
+      --max-w:          420px;
+
+      --font-title:     'Orbitron', sans-serif;
+      --font-body:      'Inter', sans-serif;
+
+      --transition:     all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+
+/* ============================================================ */
+/*                     BLOCO DE RESET & BASE                    */
+/* ============================================================ */
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family:      var(--font-body);
+      background-color: var(--bg-base);
+      color:            var(--text-primary);
+      min-height:       100vh;
+      display:          flex;
+      justify-content:  center;
+      align-items:      flex-start;
+      overflow-x:       hidden;
+    }
+
+
+/* ============================================================ */
+/*                  BLOCO DE BACKGROUND ATMOSFÉRICO             */
+/* ============================================================ */
+
+    body::before {
+      content:    '';
+      position:   fixed;
+      inset:      0;
+      z-index:    0;
+      background:
+        radial-gradient(ellipse 60% 40% at 50% -10%,  rgba(124, 58, 237, 0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 100% 60%,  rgba(163, 230, 53, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 0%   80%,  rgba(168, 85, 247, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Textura de fibra de carbono via CSS */
+    body::after {
+      content:  '';
+      position: fixed;
+      inset:    0;
+      z-index:  0;
+      opacity:  0.025;
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          #fff 0px, #fff 1px, transparent 1px, transparent 8px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          #fff 0px, #fff 1px, transparent 1px, transparent 8px
+        );
+      pointer-events: none;
+    }
+
+
+/* ============================================================ */
+/*                    BLOCO DE CONTAINER PRINCIPAL              */
+/* ============================================================ */
+
+    .page-wrapper {
+      position:   relative;
+      z-index:    1;
+      width:      100%;
+      max-width:  var(--max-w);
+      min-height: 100vh;
+      padding:    48px 20px 60px;
+      display:    flex;
+      flex-direction: column;
+      align-items: center;
+      gap:        0;
+    }
+
+
+/* ============================================================ */
+/*                     BLOCO DE PERFIL                          */
+/* ============================================================ */
+
+    .profile {
+      display:        flex;
+      flex-direction: column;
+      align-items:    center;
+      gap:            20px;
+      margin-bottom:  36px;
+      width:          100%;
+    }
+
+    /* Wrapper da foto com borda neon animada */
+    .profile__avatar-wrapper {
+      position: relative;
+      width:    104px;
+      height:   104px;
+    }
+
+    .profile__avatar-wrapper::before {
+      content:          '';
+      position:         absolute;
+      inset:            -3px;
+      border-radius:    50%;
+      background:       conic-gradient(
+        var(--purple)    0deg,
+        var(--lime)      120deg,
+        var(--purple-bright) 200deg,
+        transparent      260deg,
+        var(--purple)    360deg
+      );
+      animation:        spin-border 3s linear infinite;
+      z-index:          0;
+    }
+
+    .profile__avatar-wrapper::after {
+      content:       '';
+      position:      absolute;
+      inset:         -6px;
+      border-radius: 50%;
+      background:    conic-gradient(
+        var(--purple) 0deg,
+        var(--lime)   120deg,
+        var(--purple-bright) 200deg,
+        transparent   260deg,
+        var(--purple) 360deg
+      );
+      filter:        blur(8px);
+      opacity:       0.55;
+      animation:     spin-border 3s linear infinite;
+      z-index:       -1;
+    }
+
+    @keyframes spin-border {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* Foto em si */
+    .profile__avatar {
+      position:      relative;
+      z-index:       1;
+      width:         104px;
+      height:        104px;
+      border-radius: 50%;
+      object-fit:    cover;
+      border:        3px solid var(--bg-base);
+      display:       block;
+
+      /* Placeholder enquanto não há imagem real */
+      background:    linear-gradient(
+        135deg,
+        rgba(124, 58, 237, 0.35) 0%,
+        rgba(163, 230, 53, 0.15) 100%
+      );
+    }
+
+    /* Ícone placeholder dentro do avatar */
+    .profile__avatar-placeholder {
+      position:        absolute;
+      inset:           0;
+      z-index:         2;
+      display:         flex;
+      align-items:     center;
+      justify-content: center;
+      border-radius:   50%;
+      font-size:       36px;
+      pointer-events:  none;
+    }
+
+    /* Badge de status online */
+    .profile__status-dot {
+      position:      absolute;
+      bottom:        6px;
+      right:         6px;
+      z-index:       3;
+      width:         14px;
+      height:        14px;
+      border-radius: 50%;
+      background:    var(--lime);
+      border:        2px solid var(--bg-base);
+      box-shadow:    var(--glow-lime);
+    }
+
+    /* Textos do perfil */
+    .profile__texts {
+      display:        flex;
+      flex-direction: column;
+      align-items:    center;
+      gap:            6px;
+      text-align:     center;
+    }
+
+    .profile__store-name {
+      font-family:    var(--font-title);
+      font-size:      clamp(1.25rem, 5vw, 1.6rem);
+      font-weight:    900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height:    1.15;
+
+      background:     linear-gradient(
+        135deg,
+        var(--purple-bright) 0%,
+        var(--text-primary)  50%,
+        var(--lime-bright)   100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .profile__handle {
+      font-family:    var(--font-body);
+      font-size:      0.8rem;
+      font-weight:    500;
+      letter-spacing: 0.12em;
+      color:          var(--purple-bright);
+      text-shadow:    var(--glow-text-purple);
+      text-transform: uppercase;
+    }
+
+    .profile__tagline {
+      font-family: var(--font-body);
+      font-size:   0.875rem;
+      font-weight: 400;
+      color:       var(--text-secondary);
+      max-width:   280px;
+      line-height: 1.55;
+    }
+
+    /* Métricas rápidas (seguidores, vendas, avaliação) */
+    .profile__stats {
+      display:        flex;
+      align-items:    center;
+      gap:            0;
+      margin-top:     8px;
+      width:          100%;
+      max-width:      320px;
+      border:         1px solid var(--border-subtle);
+      border-radius:  12px;
+      overflow:       hidden;
+      background:     rgba(255,255,255,0.025);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .profile__stat-item {
+      flex:           1;
+      display:        flex;
+      flex-direction: column;
+      align-items:    center;
+      padding:        12px 8px;
+      gap:            3px;
+    }
+
+    .profile__stat-item + .profile__stat-item {
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .profile__stat-value {
+      font-family:    var(--font-title);
+      font-size:      0.95rem;
+      font-weight:    700;
+      color:          var(--text-primary);
+      letter-spacing: 0.04em;
+    }
+
+    .profile__stat-value--purple {
+      color:       var(--purple-bright);
+      text-shadow: var(--glow-text-purple);
+    }
+
+    .profile__stat-value--lime {
+      color:       var(--lime-bright);
+      text-shadow: var(--glow-text-lime);
+    }
+
+    .profile__stat-label {
+      font-size:   0.65rem;
+      font-weight: 500;
+      color:       var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+
+/* ============================================================ */
+/*                   BLOCO DE DIVISOR DECORATIVO                */
+/* ============================================================ */
+
+    .divider {
+      width:         100%;
+      height:        1px;
+      margin-bottom: 28px;
+      position:      relative;
+      overflow:      visible;
+    }
+
+    .divider::before {
+      content:    '';
+      position:   absolute;
+      inset:      0;
+      background: linear-gradient(
+        90deg,
+        transparent   0%,
+        var(--purple) 30%,
+        var(--lime)   70%,
+        transparent   100%
+      );
+      opacity: 0.5;
+    }
+
+    .divider::after {
+      content:    '';
+      position:   absolute;
+      top:        -2px;
+      left:       50%;
+      transform:  translateX(-50%);
+      width:      60%;
+      height:     5px;
+      background: linear-gradient(
+        90deg,
+        var(--purple),
+        var(--lime)
+      );
+      filter:  blur(6px);
+      opacity: 0.6;
+    }
+
+
+/* ============================================================ */
+/*                   BLOCO DE SEÇÃO DE BOTÕES                   */
+/* ============================================================ */
+
+    .links-section {
+      width:          100%;
+      display:        flex;
+      flex-direction: column;
+      gap:            12px;
+    }
+
+    /* Label de categoria dos botões */
+    .links-section__label {
+      font-family:    var(--font-title);
+      font-size:      0.6rem;
+      font-weight:    600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color:          var(--text-muted);
+      padding-left:   4px;
+      margin-top:     8px;
+      margin-bottom:  -2px;
+    }
+
+
+/* ============================================================ */
+/*                     BLOCO DE BOTÃO GLASSMORPHISM             */
+/* ============================================================ */
+
+    .link-btn {
+      display:         flex;
+      align-items:     center;
+      gap:             14px;
+      width:           100%;
+      padding:         16px 20px;
+      border-radius:   var(--radius-btn);
+      border:          1px solid var(--border-subtle);
+      text-decoration: none;
+      cursor:          pointer;
+      position:        relative;
+      overflow:        hidden;
+      transition:      var(--transition);
+
+      /* Efeito vidro fosco */
+      background:          var(--bg-button);
+      backdrop-filter:     blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Linha de brilho interna superior */
+    .link-btn::before {
+      content:  '';
+      position: absolute;
+      top:      0;
+      left:     10%;
+      right:    10%;
+      height:   1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.15),
+        transparent
+      );
+      transition: var(--transition);
+    }
+
+    /* Camada de cor de hover */
+    .link-btn::after {
+      content:    '';
+      position:   absolute;
+      inset:      0;
+      opacity:    0;
+      transition: opacity 0.3s ease;
+      border-radius: inherit;
+    }
+
+    /* Ícone do botão */
+    .link-btn__icon {
+      width:          42px;
+      height:         42px;
+      border-radius:  10px;
+      display:        flex;
+      align-items:    center;
+      justify-content: center;
+      font-size:      18px;
+      flex-shrink:    0;
+      position:       relative;
+      z-index:        1;
+      transition:     var(--transition);
+    }
+
+    /* Textos do botão */
+    .link-btn__texts {
+      display:        flex;
+      flex-direction: column;
+      gap:            2px;
+      position:       relative;
+      z-index:        1;
+      flex:           1;
+    }
+
+    .link-btn__title {
+      font-family:    var(--font-title);
+      font-size:      0.8rem;
+      font-weight:    700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color:          var(--text-primary);
+      transition:     color 0.3s ease;
+    }
+
+    .link-btn__subtitle {
+      font-family: var(--font-body);
+      font-size:   0.72rem;
+      font-weight: 400;
+      color:       var(--text-muted);
+      transition:  color 0.3s ease;
+    }
+
+    /* Seta indicadora */
+    .link-btn__arrow {
+      font-size:  14px;
+      color:      var(--text-muted);
+      position:   relative;
+      z-index:    1;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+
+    /* ---- VARIANTE ROXO ---- */
+
+    .link-btn--purple {
+      border-color: rgba(168, 85, 247, 0.2);
+    }
+
+    .link-btn--purple .link-btn__icon {
+      background: rgba(124, 58, 237, 0.25);
+      color:      var(--purple-bright);
+      box-shadow: 0 0 16px rgba(124, 58, 237, 0.3);
+    }
+
+    .link-btn--purple::after {
+      background: linear-gradient(
+        135deg,
+        rgba(124, 58, 237, 0.12) 0%,
+        transparent 100%
+      );
+    }
+
+    .link-btn--purple:hover {
+      border-color: rgba(168, 85, 247, 0.6);
+      box-shadow:   var(--glow-purple);
+      transform:    translateY(-2px);
+    }
+
+    .link-btn--purple:hover::after {
+      opacity: 1;
+    }
+
+    .link-btn--purple:hover .link-btn__icon {
+      background: rgba(124, 58, 237, 0.45);
+      box-shadow: 0 0 24px rgba(168, 85, 247, 0.6);
+      transform:  scale(1.08);
+    }
+
+    .link-btn--purple:hover .link-btn__title {
+      color:       var(--purple-bright);
+      text-shadow: var(--glow-text-purple);
+    }
+
+    .link-btn--purple:hover .link-btn__arrow {
+      color:     var(--purple-bright);
+      transform: translateX(4px);
+    }
+
+
+    /* ---- VARIANTE VERDE-LIMÃO ---- */
+
+    .link-btn--lime {
+      border-color: rgba(163, 230, 53, 0.15);
+    }
+
+    .link-btn--lime .link-btn__icon {
+      background: rgba(101, 163, 13, 0.2);
+      color:      var(--lime-bright);
+      box-shadow: 0 0 16px rgba(101, 163, 13, 0.3);
+    }
+
+    .link-btn--lime::after {
+      background: linear-gradient(
+        135deg,
+        rgba(101, 163, 13, 0.1) 0%,
+        transparent 100%
+      );
+    }
+
+    .link-btn--lime:hover {
+      border-color: rgba(163, 230, 53, 0.55);
+      box-shadow:   var(--glow-lime);
+      transform:    translateY(-2px);
+    }
+
+    .link-btn--lime:hover::after {
+      opacity: 1;
+    }
+
+    .link-btn--lime:hover .link-btn__icon {
+      background: rgba(101, 163, 13, 0.35);
+      box-shadow: 0 0 24px rgba(163, 230, 53, 0.6);
+      transform:  scale(1.08);
+    }
+
+    .link-btn--lime:hover .link-btn__title {
+      color:       var(--lime-bright);
+      text-shadow: var(--glow-text-lime);
+    }
+
+    .link-btn--lime:hover .link-btn__arrow {
+      color:     var(--lime-bright);
+      transform: translateX(4px);
+    }
+
+
+    /* ---- VARIANTE DESTAQUE (CTA PRINCIPAL) ---- */
+
+    .link-btn--featured {
+      border-color: rgba(168, 85, 247, 0.45);
+      background:   linear-gradient(
+        135deg,
+        rgba(124, 58, 237, 0.22) 0%,
+        rgba(18, 18, 18, 0.6)    100%
+      );
+      padding: 20px 20px;
+    }
+
+    .link-btn--featured .link-btn__icon {
+      width:      48px;
+      height:     48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--purple-dark), var(--purple));
+      color:      #fff;
+      font-size:  20px;
+      box-shadow: var(--glow-purple);
+    }
+
+    .link-btn--featured .link-btn__title {
+      font-size: 0.9rem;
+    }
+
+    .link-btn--featured::after {
+      background: linear-gradient(
+        135deg,
+        rgba(168, 85, 247, 0.15) 0%,
+        transparent 100%
+      );
+    }
+
+    .link-btn--featured:hover {
+      border-color: var(--purple);
+      box-shadow:
+        0 0 30px rgba(168, 85, 247, 0.6),
+        0 0 80px rgba(168, 85, 247, 0.2),
+        inset 0 0 30px rgba(168, 85, 247, 0.05);
+      transform: translateY(-3px);
+    }
+
+    .link-btn--featured:hover::after {
+      opacity: 1;
+    }
+
+    .link-btn--featured:hover .link-btn__title {
+      color:       var(--purple-bright);
+      text-shadow: var(--glow-text-purple);
+    }
+
+    .link-btn--featured:hover .link-btn__icon {
+      box-shadow:
+        0 0 30px rgba(168, 85, 247, 0.8),
+        0 0 60px rgba(168, 85, 247, 0.4);
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    .link-btn--featured:hover .link-btn__arrow {
+      color:     var(--purple-bright);
+      transform: translateX(5px);
+    }
+
+
+/* ============================================================ */
+/*              BLOCO DE TAG / BADGE DE NOVIDADE                */
+/* ============================================================ */
+
+    .badge {
+      display:       inline-flex;
+      align-items:   center;
+      padding:       2px 8px;
+      border-radius: 20px;
+      font-size:     0.6rem;
+      font-family:   var(--font-title);
+      font-weight:   700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      position:      relative;
+      z-index:       1;
+      flex-shrink:   0;
+    }
+
+    .badge--new {
+      background: rgba(163, 230, 53, 0.15);
+      color:      var(--lime-bright);
+      border:     1px solid rgba(163, 230, 53, 0.35);
+      box-shadow: 0 0 10px rgba(163, 230, 53, 0.2);
+    }
+
+    .badge--hot {
+      background: rgba(168, 85, 247, 0.15);
+      color:      var(--purple-bright);
+      border:     1px solid rgba(168, 85, 247, 0.35);
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+    }
+
+
+/* ============================================================ */
+/*                      BLOCO DE RODAPÉ                         */
+/* ============================================================ */
+
+    .footer {
+      margin-top:  48px;
+      width:       100%;
+      display:     flex;
+      flex-direction: column;
+      align-items: center;
+      gap:         10px;
+      padding-top: 24px;
+      border-top:  1px solid var(--border-subtle);
+    }
+
+    .footer__brand {
+      font-family:    var(--font-title);
+      font-size:      0.65rem;
+      font-weight:    600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color:          var(--text-muted);
+    }
+
+    .footer__brand span {
+      color:       var(--purple-bright);
+      text-shadow: var(--glow-text-purple);
+    }
+
+    .footer__links {
+      display:  flex;
+      gap:      20px;
+      list-style: none;
+    }
+
+    .footer__links a {
+      font-size:   0.7rem;
+      color:       var(--text-muted);
+      text-decoration: none;
+      transition:  color 0.25s ease;
+    }
+
+    .footer__links a:hover {
+      color: var(--purple-bright);
+    }
+
+
+/* ============================================================ */
+/*              BLOCO DE ANIMAÇÕES DE ENTRADA (FADE UP)         */
+/* ============================================================ */
+
+    @keyframes fade-up {
+      from {
+        opacity:   0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity:   1;
+        transform: translateY(0);
+      }
+    }
+
+    .profile {
+      animation: fade-up 0.6s ease both;
+    }
+
+    .divider {
+      animation: fade-up 0.6s ease 0.2s both;
+    }
+
+    .links-section {
+      animation: fade-up 0.6s ease 0.35s both;
+    }
+
+    .footer {
+      animation: fade-up 0.6s ease 0.5s both;
+    }
+
+
+/* ============================================================ */
+/*                  BLOCO DE RESPONSIVIDADE                     */
+/* ============================================================ */
+
+    @media (max-width: 480px) {
+      .page-wrapper {
+        padding: 36px 16px 52px;
+      }
+
+      .profile__store-name {
+        font-size: 1.2rem;
+      }
+    }
+
+    @media (min-width: 481px) {
+      .page-wrapper {
+        padding: 56px 24px 72px;
+      }
+    }
+
+    /* Acessibilidade: remove animações se preferência do SO */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration:   0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration:  0.01ms !important;
+      }
+    }
+
+
+/* ============================================================ */
+/*              BLOCO DE SLIDER ANTES & DEPOIS                  */
+/* ============================================================ */
+
+    /* --- Seção container externa (título + card) --- */
+    .comparison-section {
+      width:          100%;
+      margin-top:     36px;
+      display:        flex;
+      flex-direction: column;
+      gap:            14px;
+      animation:      fade-up 0.6s ease 0.45s both;
+    }
+
+    .comparison-section__label {
+      font-family:    var(--font-title);
+      font-size:      0.6rem;
+      font-weight:    600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color:          var(--text-muted);
+      padding-left:   4px;
+    }
+
+    .comparison-section__heading {
+      font-family:    var(--font-title);
+      font-size:      clamp(0.85rem, 3.5vw, 1rem);
+      font-weight:    700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color:          var(--text-primary);
+      padding-left:   4px;
+    }
+
+    .comparison-section__heading span {
+      color:       var(--lime-bright);
+      text-shadow: var(--glow-text-lime);
+    }
+
+    /* --- Card wrapper com glassmorphism --- */
+    .comparison-card {
+      width:         100%;
+      border-radius: var(--radius-card);
+      border:        1px solid var(--border-subtle);
+      background:    var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow:      hidden;
+      position:      relative;
+    }
+
+    /* --- Componente slider principal --- */
+    .img-comparison {
+      position:    relative;
+      width:       100%;
+      aspect-ratio: 16 / 10;
+      overflow:    hidden;
+      cursor:      col-resize;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    /* --- Imagens --- */
+    .img-comparison__img {
+      position:        absolute;
+      inset:           0;
+      width:           100%;
+      height:          100%;
+      object-fit:      cover;
+      object-position: center;
+      display:         block;
+      pointer-events:  none;
+    }
+
+    .img-comparison__img--before {
+      z-index: 1;
+    }
+
+    .img-comparison__img--after {
+      z-index:   2;
+      clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
+      transition: clip-path 0.05s linear;
+    }
+
+    /* --- Labels flutuantes ANTES / DEPOIS --- */
+    .img-comparison__label {
+      position:       absolute;
+      top:            50%;
+      transform:      translateY(-50%);
+      z-index:        4;
+      font-family:    var(--font-title);
+      font-size:      0.55rem;
+      font-weight:    700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding:        4px 10px;
+      border-radius:  20px;
+      pointer-events: none;
+    }
+
+    .img-comparison__label--before {
+      right:      14px;
+      background: rgba(10, 10, 10, 0.7);
+      color:      var(--text-secondary);
+      border:     1px solid var(--border-subtle);
+    }
+
+    .img-comparison__label--after {
+      left:       14px;
+      background: rgba(163, 230, 53, 0.15);
+      color:      var(--lime-bright);
+      border:     1px solid rgba(163, 230, 53, 0.35);
+      box-shadow: 0 0 10px rgba(163, 230, 53, 0.2);
+    }
+
+    /* --- Linha divisória vertical --- */
+    .img-comparison__divider {
+      position:   absolute;
+      top:        0;
+      bottom:     0;
+      z-index:    5;
+      width:      2px;
+      background: linear-gradient(
+        to bottom,
+        transparent   0%,
+        var(--purple) 20%,
+        var(--lime)   80%,
+        transparent  100%
+      );
+      box-shadow:
+        0 0 10px rgba(168, 85, 247, 0.6),
+        0 0 30px rgba(168, 85, 247, 0.25);
+      left:           var(--split, 50%);
+      transform:      translateX(-50%);
+      pointer-events: none;
+      transition:     left 0.05s linear;
+    }
+
+    /* --- Handle circular de arraste --- */
+    .img-comparison__handle {
+      position:        absolute;
+      top:             50%;
+      left:            var(--split, 50%);
+      transform:       translate(-50%, -50%);
+      z-index:         6;
+      width:           44px;
+      height:          44px;
+      border-radius:   50%;
+      background:      linear-gradient(
+        135deg,
+        rgba(124, 58, 237, 0.9) 0%,
+        rgba(101, 163, 13, 0.8) 100%
+      );
+      border:          2px solid rgba(255, 255, 255, 0.2);
+      box-shadow:
+        0 0 0 3px rgba(10, 10, 10, 0.6),
+        var(--glow-purple);
+      display:         flex;
+      align-items:     center;
+      justify-content: center;
+      cursor:          col-resize;
+      transition:      left 0.05s linear, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .img-comparison__handle-arrows {
+      display:        flex;
+      align-items:    center;
+      gap:            2px;
+      color:          #fff;
+      font-size:      15px;
+      line-height:    1;
+      pointer-events: none;
+    }
+
+    /* Estado ativo: handle pulsa */
+    .img-comparison--dragging .img-comparison__handle {
+      box-shadow:
+        0 0 0 3px rgba(10, 10, 10, 0.6),
+        0 0 30px rgba(168, 85, 247, 0.9),
+        0 0 70px rgba(168, 85, 247, 0.4);
+      transform: translate(-50%, -50%) scale(1.14);
+    }
+
+    .img-comparison--dragging .img-comparison__img--after,
+    .img-comparison--dragging .img-comparison__divider {
+      transition: none;
+    }
+
+    /* --- Rodapé do card com dica de uso --- */
+    .comparison-card__hint {
+      display:         flex;
+      align-items:     center;
+      justify-content: center;
+      gap:             6px;
+      padding:         10px 16px;
+      border-top:      1px solid var(--border-subtle);
+      font-size:       0.68rem;
+      color:           var(--text-muted);
+      font-family:     var(--font-body);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================ -->
+  <!--                  WRAPPER PRINCIPAL DA PÁGINA                 -->
+  <!-- ============================================================ -->
+
+  <div class="page-wrapper">
+
+
+    <!-- ============================================================ -->
+    <!--                     SEÇÃO DE PERFIL                          -->
+    <!-- ============================================================ -->
+
+    <section class="profile" aria-label="Perfil da loja">
+
+      <!-- Avatar com borda neon giratória -->
+      <div class="profile__avatar-wrapper">
+
+        <!--
+          INSTRUÇÃO: Substitua o atributo src pela URL real da sua foto.
+          Exemplo: src="https://seudominio.com/foto-perfil.jpg"
+        -->
+        <img
+          class="profile__avatar"
+          id="js-avatar"
+          src=""
+          alt="Foto de perfil"
+          onerror="this.style.display='none'"
+        />
+
+        <!-- Placeholder exibido quando não há imagem carregada -->
+        <div class="profile__avatar-placeholder" aria-hidden="true">
+          ⚡
+        </div>
+
+        <!-- Indicador de status online -->
+        <span class="profile__status-dot" title="Online agora"></span>
+
+      </div>
+
+      <!-- Textos do perfil -->
+      <div class="profile__texts">
+
+        <h1 class="profile__store-name" id="js-store-name">APEX STORE</h1>
+
+        <p class="profile__handle" id="js-handle">@apexstore.oficial</p>
+
+        <p class="profile__tagline" id="js-bio">Peças automotivas premium &amp; streetwear de alto nível.</p>
+
+      </div>
+
+      <!-- Métricas rápidas -->
+      <div class="profile__stats" role="list" aria-label="Estatísticas da loja">
+
+        <div class="profile__stat-item" role="listitem">
+          <span class="profile__stat-value profile__stat-value--purple">12K</span>
+          <span class="profile__stat-label">Seguidores</span>
+        </div>
+
+        <div class="profile__stat-item" role="listitem">
+          <span class="profile__stat-value">840+</span>
+          <span class="profile__stat-label">Vendas</span>
+        </div>
+
+        <div class="profile__stat-item" role="listitem">
+          <span class="profile__stat-value profile__stat-value--lime">4.9★</span>
+          <span class="profile__stat-label">Avaliação</span>
+        </div>
+
+      </div>
+
+    </section>
+    <!-- /SEÇÃO DE PERFIL -->
+
+
+    <!-- ============================================================ -->
+    <!--                    DIVISOR DECORATIVO                        -->
+    <!-- ============================================================ -->
+
+    <div class="divider" role="separator" aria-hidden="true"></div>
+
+
+    <!-- ============================================================ -->
+    <!--                    SEÇÃO DE LINKS / BOTÕES                   -->
+    <!-- ============================================================ -->
+
+    <!--
+      Os botões de link são gerados dinamicamente pelo JavaScript.
+      Para adicionar, remover ou editar links, edite apenas CONFIG_CLIENTE.links
+    -->
+    <nav class="links-section" id="js-links-nav" aria-label="Links da loja">
+      <!-- Conteúdo injetado via JavaScript (CONFIG_CLIENTE.links) -->
+    </nav>
+    <!-- /SEÇÃO DE LINKS -->
+
+
+    <!-- ============================================================ -->
+    <!--              SEÇÃO DE SLIDER ANTES & DEPOIS                  -->
+    <!-- ============================================================ -->
+
+    <section class="comparison-section" aria-label="Comparativo antes e depois">
+
+      <span class="comparison-section__label" aria-hidden="true">Transformação</span>
+      <h2 class="comparison-section__heading">
+        Veja o <span>resultado</span> de perto
+      </h2>
+
+      <!-- Card com glassmorphism que envolve o slider -->
+      <div class="comparison-card">
+
+        <!--
+          COMPONENTE: img-comparison
+          A variável CSS --split (em %) controla a posição do divisor.
+          É definida e atualizada pelo JavaScript em tempo real.
+          Valor padrão: 50% (definido via CSS fallback var(--split, 50%))
+        -->
+        <div
+          class="img-comparison"
+          id="imgComparison"
+          role="img"
+          aria-label="Arraste para comparar o carro antes e depois da preparação"
+        >
+
+          <!-- IMAGEM DE ANTES (camada inferior) -->
+          <!--
+            Placeholder Unsplash: carro esportivo clássico, tom mais bruto.
+            Substitua o src pela sua imagem real do "antes".
+          -->
+          <img
+            class="img-comparison__img img-comparison__img--before"
+            id="js-slider-before"
+            src="https://i.postimg.cc/7LwpXcSF/Captura-de-tela-2026-05-23-001155.png"
+            alt="Carro antes da preparação"
+            draggable="false"
+            crossorigin="anonymous"
+            onerror="this.style.background='linear-gradient(135deg,#1a1a2e,#16213e)'; this.style.opacity='0.6';"
+          />
+
+          <!-- IMAGEM DE DEPOIS (camada superior, revelada pelo clip-path) -->
+          <!--
+            Placeholder Unsplash: carro esportivo polido com iluminação premium.
+            Substitua o src pela sua imagem real do "depois".
+          -->
+          <img
+            class="img-comparison__img img-comparison__img--after"
+            id="js-slider-after"
+            src="https://i.postimg.cc/zf89pMTj/Captura-de-tela-2026-05-23-001147.png"
+            alt="Carro depois da preparação"
+            draggable="false"
+            crossorigin="anonymous"
+            onerror="this.style.background='linear-gradient(135deg,#0f2027,#203a43,#2c5364)'; this.style.opacity='0.8';"
+          />
+
+          <!-- Label ANTES (aparece à direita do divisor) -->
+          <span class="img-comparison__label img-comparison__label--before" aria-hidden="true">
+            Antes
+          </span>
+
+          <!-- Label DEPOIS (aparece à esquerda do divisor) -->
+          <span class="img-comparison__label img-comparison__label--after" aria-hidden="true">
+            Depois
+          </span>
+
+          <!-- Linha divisória vertical neon -->
+          <div class="img-comparison__divider" aria-hidden="true"></div>
+
+          <!-- Botão circular arrastável -->
+          <div class="img-comparison__handle" id="sliderHandle" aria-hidden="true">
+            <div class="img-comparison__handle-arrows">&#8249;&#8250;</div>
+          </div>
+
+        </div>
+        <!-- /img-comparison -->
+
+        <!-- Dica de uso exibida abaixo do slider -->
+        <p class="comparison-card__hint" aria-hidden="true">
+          <span>&#8596;</span>
+          Arraste para comparar
+        </p>
+
+      </div>
+      <!-- /comparison-card -->
+
+    </section>
+    <!-- /SEÇÃO DE SLIDER ANTES & DEPOIS -->
+
+
+    <!-- ============================================================ -->
+    <!--                          RODAPÉ                              -->
+    <!-- ============================================================ -->
+
+    <footer class="footer" aria-label="Rodapé">
+
+      <p class="footer__brand">
+        Feito com ⚡ por <span>APEX STORE</span>
+      </p>
+
+      <ul class="footer__links" aria-label="Links do rodapé">
+        <li><a href="#">Política de Privacidade</a></li>
+        <li><a href="#">Trocas & Devoluções</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+
+    </footer>
+    <!-- /RODAPÉ -->
+
+
+  </div>
+  <!-- /WRAPPER PRINCIPAL -->
+
+
+  <!-- ============================================================ -->
+  <!--       BLOCO DE JAVASCRIPT — CONFIGURAÇÃO & COMPORTAMENTO     -->
+  <!--                                                              -->
+  <!--  ESTRUTURA DO ARQUIVO:                                       -->
+  <!--    SEÇÃO 1 · CONFIG_CLIENTE  ← ÚNICO LUGAR A EDITAR          -->
+  <!--    SEÇÃO 2 · MAPA DE ÍCONES  (ícones por palavra-chave)      -->
+  <!--    SEÇÃO 3 · INJEÇÃO DE DADOS (DOMContentLoaded)             -->
+  <!--      3a · Perfil (nome, bio, avatar, cor neon)               -->
+  <!--      3b · Botões de link (geração dinâmica do <nav>)         -->
+  <!--      3c · Slider antes/depois (imagens)                      -->
+  <!--    SEÇÃO 4 · SLIDER (mouse + touch)                          -->
+  <!-- ============================================================ -->
+  <script>
+
+    /* ============================================================
+       SEÇÃO 1 — CONFIG_CLIENTE
+       ============================================================
+       Este é o ÚNICO objeto que você precisa editar para
+       personalizar a página para um novo cliente.
+
+       Campos:
+         nomeLoja          → Aparece no título e no <h1>
+         handle            → Exibido abaixo do nome (ex: @instagram)
+         bio               → Texto de descrição curto
+         urlPerfil         → URL da foto de perfil circular
+         corNeonPrincipal  → Cor hex usada no glow do avatar e destaques
+         links             → Array de botões. Cada item aceita:
+                               texto    → texto principal do botão (obrigatório)
+                               subtexto → linha menor abaixo do texto
+                               url      → href do link (obrigatório)
+                               icone    → palavra-chave para escolher o emoji
+                                          (whatsapp | instagram | map | catalog |
+                                           launch | wear | car | wrap | generic)
+                               variante → estilo visual do botão
+                                          (featured | purple | lime)
+                               badge    → texto do badge lateral (ex: "HOT","NEW")
+                               badgeTipo→ estilo do badge (hot | new)
+         imagensSlider     → URLs das fotos do comparativo antes/depois
+    ============================================================ */
+    const CONFIG_CLIENTE = {
+
+      nomeLoja:         "APEX STORE",
+      handle:           "@apexstore.oficial",
+      bio:              "Peças automotivas premium & streetwear de alto nível. Velocidade no asfalto, estilo nas ruas.",
+      urlPerfil:        "",            // → Cole aqui a URL da foto de perfil
+
+      corNeonPrincipal: "#a855f7",     // → Roxo padrão; troque por ex: "#22d3ee" (ciano) ou "#f59e0b" (âmbar)
+
+      links: [
+        {
+          texto:     "Catálogo Completo",
+          subtexto:  "Peças, kits e drops exclusivos",
+          url:       "https://",
+          icone:     "catalog",
+          variante:  "featured",
+          badge:     "HOT",
+          badgeTipo: "hot"
+        },
+        {
+          texto:     "Lançamentos",
+          subtexto:  "Drops semanais sem aviso",
+          url:       "https://",
+          icone:     "launch",
+          variante:  "purple",
+          badge:     "NEW",
+          badgeTipo: "new"
+        },
+        {
+          texto:    "Streetwear",
+          subtexto: "Coleção exclusiva 2025",
+          url:      "https://",
+          icone:    "wear",
+          variante: "lime"
+        },
+        {
+          texto:    "Peças & Acessórios",
+          subtexto: "Performance e estética",
+          url:      "https://",
+          icone:    "car",
+          variante: "purple"
+        },
+        {
+          texto:    "Envelopamento",
+          subtexto: "Orçamento gratuito em 24h",
+          url:      "https://",
+          icone:    "wrap",
+          variante: "lime"
+        },
+        {
+          texto:    "WhatsApp",
+          subtexto: "Atendimento rápido e direto",
+          url:      "https://wa.me/5511922048764",
+          icone:    "whatsapp",
+          variante: "lime"
+        },
+        {
+          texto:    "Instagram",
+          subtexto: "Conteúdo diário e bastidores",
+          url:      "https://instagram.com/",
+          icone:    "instagram",
+          variante: "purple"
+        }
+      ],
+
+      imagensSlider: {
+        antes:  "https://i.postimg.cc/7LwpXcSF/Captura-de-tela-2026-05-23-001155.png",
+        depois: "https://i.postimg.cc/zf89pMTj/Captura-de-tela-2026-05-23-001147.png"
+      }
+
+    }; /* fim CONFIG_CLIENTE */
+
+
+    /* ============================================================
+       SEÇÃO 2 — MAPA DE ÍCONES
+       ============================================================
+       Relaciona a palavra-chave do campo "icone" a um emoji.
+       Adicione novas entradas aqui se criar novos tipos de botão.
+    ============================================================ */
+    const ICON_MAP = {
+      whatsapp:  "💬",
+      instagram: "📸",
+      map:       "📍",
+      catalog:   "🛒",
+      launch:    "🔥",
+      wear:      "👕",
+      car:       "⚙️",
+      wrap:      "🎨",
+      generic:   "🔗"
+    };
+
+    /**
+     * Retorna o emoji correspondente à palavra-chave.
+     * Cai para o ícone genérico se a chave não existir no mapa.
+     * @param {string} chave
+     * @returns {string} emoji
+     */
+    function getIcone(chave) {
+      return ICON_MAP[chave] || ICON_MAP.generic;
+    }
+
+
+    /* ============================================================
+       SEÇÃO 3 — INJEÇÃO DE DADOS (aguarda o DOM estar pronto)
+    ============================================================ */
+    document.addEventListener("DOMContentLoaded", function () {
+
+
+      /* ----------------------------------------------------------
+         3a · PERFIL — nome, handle, bio, avatar e cor neon
+      ---------------------------------------------------------- */
+
+      /* Título da aba do navegador */
+      const pageTitle = document.getElementById("js-page-title");
+      if (pageTitle) pageTitle.textContent = CONFIG_CLIENTE.nomeLoja + " — Link";
+
+      /* Nome da loja no <h1> */
+      const storeName = document.getElementById("js-store-name");
+      if (storeName) storeName.textContent = CONFIG_CLIENTE.nomeLoja;
+
+      /* Handle / arroba */
+      const handle = document.getElementById("js-handle");
+      if (handle) handle.textContent = CONFIG_CLIENTE.handle;
+
+      /* Bio / tagline */
+      const bio = document.getElementById("js-bio");
+      if (bio) bio.textContent = CONFIG_CLIENTE.bio;
+
+      /* Foto de perfil:
+         Se urlPerfil estiver vazio, mantém o placeholder (⚡).
+         Se tiver URL, carrega a imagem e esconde o placeholder. */
+      const avatar      = document.getElementById("js-avatar");
+      const placeholder = document.querySelector(".profile__avatar-placeholder");
+      if (avatar && CONFIG_CLIENTE.urlPerfil) {
+        avatar.src = CONFIG_CLIENTE.urlPerfil;
+        avatar.style.display = "block";
+        if (placeholder) placeholder.style.display = "none";
+      }
+
+      /* Cor neon principal — sobrescreve a CSS custom property --purple
+         em tempo real sem tocar no CSS.
+         Também recalcula versões "bright" e "dark" via opacidade. */
+      const hex = CONFIG_CLIENTE.corNeonPrincipal;
+      if (hex && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(hex)) {
+        const root = document.documentElement;
+        root.style.setProperty("--purple",       hex);
+        root.style.setProperty("--purple-bright", hex + "dd"); /* ~87% opacidade */
+        root.style.setProperty("--purple-dark",   hex + "99"); /* ~60% opacidade */
+        root.style.setProperty(
+          "--glow-purple",
+          "0 0 20px " + hex + "80, 0 0 60px " + hex + "33"
+        );
+        root.style.setProperty(
+          "--glow-text-purple",
+          "0 0 12px " + hex + "cc, 0 0 30px " + hex + "66"
+        );
+        root.style.setProperty("--border-glow", hex + "66");
+      }
+
+
+      /* ----------------------------------------------------------
+         3b · BOTÕES DE LINK — geração dinâmica do <nav>
+         --------------------------------------------------------
+         Para cada item em CONFIG_CLIENTE.links, construímos o
+         HTML do botão e inserimos no <nav id="js-links-nav">.
+         Nenhuma linha de HTML de botão existe no arquivo —
+         tudo vem daqui.
+      ---------------------------------------------------------- */
+
+      const nav = document.getElementById("js-links-nav");
+
+      if (nav && CONFIG_CLIENTE.links && CONFIG_CLIENTE.links.length > 0) {
+
+        /* Limpa qualquer conteúdo residual (ex: comentário HTML) */
+        nav.innerHTML = "";
+
+        CONFIG_CLIENTE.links.forEach(function (link) {
+
+          /* Determina a variante CSS do botão (featured | purple | lime) */
+          const variante = link.variante || "purple";
+
+          /* Monta o HTML do badge (opcional) */
+          const badgeHTML = link.badge
+            ? '<span class="badge badge--' + (link.badgeTipo || "new") + '" aria-label="' + link.badge + '">' + link.badge + '</span>'
+            : "";
+
+          /* Monta o subtexto (opcional) */
+          const subtextoHTML = link.subtexto
+            ? '<span class="link-btn__subtitle">' + link.subtexto + '</span>'
+            : "";
+
+          /* Monta o elemento <a> completo */
+          const btnHTML =
+            '<a href="' + link.url + '" class="link-btn link-btn--' + variante + '" aria-label="' + link.texto + '" target="_blank" rel="noopener noreferrer">' +
+              '<div class="link-btn__icon" aria-hidden="true">' + getIcone(link.icone) + '</div>' +
+              '<div class="link-btn__texts">' +
+                '<span class="link-btn__title">' + link.texto + '</span>' +
+                subtextoHTML +
+              '</div>' +
+              badgeHTML +
+              '<span class="link-btn__arrow" aria-hidden="true">›</span>' +
+            '</a>';
+
+          /* Injeta diretamente no nav */
+          nav.insertAdjacentHTML("beforeend", btnHTML);
+        });
+      }
+
+
+      /* ----------------------------------------------------------
+         3c · SLIDER — imagens de antes e depois
+      ---------------------------------------------------------- */
+
+      const imgAntes  = document.getElementById("js-slider-before");
+      const imgDepois = document.getElementById("js-slider-after");
+
+      if (imgAntes  && CONFIG_CLIENTE.imagensSlider.antes)
+        imgAntes.src  = CONFIG_CLIENTE.imagensSlider.antes;
+
+      if (imgDepois && CONFIG_CLIENTE.imagensSlider.depois)
+        imgDepois.src = CONFIG_CLIENTE.imagensSlider.depois;
+
+
+    }); /* fim DOMContentLoaded */
+
+
+    /* ============================================================
+       SEÇÃO 4 — SLIDER ANTES & DEPOIS (mouse + touch)
+       ============================================================
+       Lógica vanilla pura, zero dependências.
+       Suporta: mouse (desktop) + touch (mobile).
+
+       Estratégia:
+         1. Calcula posição X relativa ao componente (calcPercent).
+         2. Converte para porcentagem clampada (2%–98%).
+         3. Aplica via CSS custom property --split no elemento raiz.
+         4. CSS lê --split e atualiza clip-path, left do handle e
+            left da linha divisória de forma automática.
+    ============================================================ */
+    (function () {
+
+      /* ---- 4.1 · Aguarda o DOM antes de selecionar elementos ---- */
+      document.addEventListener("DOMContentLoaded", function () {
+
+        /* Elemento raiz do comparador */
+        const comparison = document.getElementById("imgComparison");
+        if (!comparison) return; /* sai se o componente não existir */
+
+        /* Controla se o usuário está arrastando */
+        let isDragging = false;
+
+
+        /* ---- 4.2 · Funções utilitárias ---- */
+
+        /**
+         * Calcula a % horizontal de uma posição X dentro do componente.
+         * @param {number} clientX — posição X do cursor/toque na viewport
+         * @returns {number} porcentagem entre 2 e 98
+         */
+        function calcPercent(clientX) {
+          const rect    = comparison.getBoundingClientRect();
+          const offsetX = clientX - rect.left;
+          const pct     = (offsetX / rect.width) * 100;
+          return Math.min(98, Math.max(2, pct));
+        }
+
+        /**
+         * Aplica o split ao CSS custom property do componente.
+         * @param {number} percent — valor entre 0 e 100
+         */
+        function applySplit(percent) {
+          comparison.style.setProperty("--split", percent + "%");
+        }
+
+
+        /* ---- 4.3 · Handlers de mouse (desktop) ---- */
+
+        function onMouseDown(e) {
+          e.preventDefault();
+          isDragging = true;
+          comparison.classList.add("img-comparison--dragging");
+          applySplit(calcPercent(e.clientX));
+          /* Listeners no document capturam movimento fora do componente */
+          document.addEventListener("mousemove", onMouseMove);
+          document.addEventListener("mouseup",   onMouseUp);
+        }
+
+        function onMouseMove(e) {
+          if (!isDragging) return;
+          applySplit(calcPercent(e.clientX));
+        }
+
+        function onMouseUp() {
+          isDragging = false;
+          comparison.classList.remove("img-comparison--dragging");
+          document.removeEventListener("mousemove", onMouseMove);
+          document.removeEventListener("mouseup",   onMouseUp);
+        }
+
+
+        /* ---- 4.4 · Handlers de touch (mobile) ---- */
+
+        function onTouchStart(e) {
+          isDragging = true;
+          comparison.classList.add("img-comparison--dragging");
+          applySplit(calcPercent(e.touches[0].clientX));
+        }
+
+        function onTouchMove(e) {
+          if (!isDragging) return;
+          e.preventDefault(); /* bloqueia scroll vertical acidental */
+          applySplit(calcPercent(e.touches[0].clientX));
+        }
+
+        function onTouchEnd() {
+          isDragging = false;
+          comparison.classList.remove("img-comparison--dragging");
+        }
+
+
+        /* ---- 4.5 · Registro de eventos ---- */
+
+        comparison.addEventListener("mousedown",   onMouseDown);
+        /* passive:false no touchmove permite chamar preventDefault() */
+        comparison.addEventListener("touchstart",  onTouchStart,  { passive: true  });
+        comparison.addEventListener("touchmove",   onTouchMove,   { passive: false });
+        comparison.addEventListener("touchend",    onTouchEnd);
+        comparison.addEventListener("touchcancel", onTouchEnd);
+
+
+        /* ---- 4.6 · Posição inicial ---- */
+        applySplit(50);
+
+      }); /* fim DOMContentLoaded do slider */
+
+    })(); /* IIFE: isola escopo do slider */
+
+  </script>
+  <!-- /BLOCO DE JAVASCRIPT — CONFIGURAÇÃO & COMPORTAMENTO -->
+
+</body>
+</html>
